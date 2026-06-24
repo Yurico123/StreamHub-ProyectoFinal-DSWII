@@ -1,0 +1,115 @@
+package com.streamhub.service;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class PeliculaService {
+	public List<Pelicula> listar() {
+		List<Pelicula> tmp = new ArrayList<>();
+		String query = "select * from peliculas";
+		try (Connection con = Conexion.getConexion();
+				PreparedStatement ps = con.prepareStatement(query);
+				ResultSet rs = ps.executeQuery();) {
+			while (rs.next()) {
+				Pelicula autor = new Pelicula(
+						rs.getInt("id_pelicula"), 
+						rs.getString("titulo"),
+						rs.getString("descripcion"), 
+						rs.getInt("anio_estreno"), 
+						rs.getInt("id_genero"));
+
+				tmp.add(autor);
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return tmp;
+	}
+
+	public Pelicula buscar(int id_peli) {
+		Pelicula peli = new Pelicula();
+		String query = "select * from peliculas where id_pelicula = ?";
+
+		try (Connection con = Conexion.getConexion();
+				PreparedStatement ps = con.prepareStatement(query);) {
+			ps.setInt(1, id_peli);
+			ResultSet rs = ps.executeQuery();
+			while (rs.next()) {
+				peli = new Pelicula(
+						rs.getInt("id_pelicula"), 
+						rs.getString("titulo"),
+						rs.getString("descripcion"), 
+						rs.getInt("anio_estreno"), 
+						rs.getInt("id_genero"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return peli;
+	}
+
+	public boolean insertar(Pelicula pelis) {
+		boolean resp = false;
+		String query = "insert into peliculas(titulo, descripcion, anio_estreno, id_genero) values(?,?,?,?)";
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(query);) {
+
+			ps.setString(1, pelis.getTitulo());
+			ps.setString(2, pelis.getDescripcion());
+			ps.setInt(3, pelis.getAnio_estreno());
+			ps.setInt(4, pelis.getId_genero());
+
+			resp = ps.executeUpdate() > 0;
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return resp;
+	}
+
+	public boolean actualizar(Pelicula pelis) {
+		boolean resp = false;
+		String query = "update peliculas set titulo = ?, descripcion = ?, anio_estreno = ?, id_genero = ? where id_pelicula = ?";
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(query);) {
+
+			ps.setString(1, pelis.getTitulo());
+			ps.setString(2, pelis.getDescripcion());
+			ps.setInt(3, pelis.getAnio_estreno());
+			ps.setInt(4, pelis.getId_genero());
+			ps.setInt(5, pelis.getId_pelicula());
+
+			resp = ps.executeUpdate() > 0;
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return resp;
+	}
+
+	public boolean eliminar(int id_pelicula) {
+		boolean resp = false;
+
+		System.out.println(id_pelicula);
+		String query = "delete from peliculas where id_pelicula = ?";
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(query);) {
+
+			ps.setInt(1, id_pelicula);
+
+			resp = ps.executeUpdate() > 0;
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return resp;
+	}
+}

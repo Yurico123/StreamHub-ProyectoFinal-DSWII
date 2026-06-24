@@ -1,0 +1,64 @@
+package com.cibertec.model;
+
+import java.io.Serializable;
+
+public class Videojuego implements Serializable {
+	private int id_videojuego;
+	private String titulo;
+	private String descripcion;
+	private String anio_lanzamiento;
+	private int id_genero;
+	
+	public Videojuego() {
+		
+	}
+	
+	public int getId_videojuego() {
+		return id_videojuego;
+	}
+	public void setId_videojuego(int id_videojuego) {
+		this.id_videojuego = id_videojuego;
+	}
+	public String getTitulo() {
+		return titulo;
+	}
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
+	}
+	public String getDescripcion() {
+		return descripcion;
+	}
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+	public String getAnio_lanzamiento() {
+		return anio_lanzamiento;
+	}
+	public void setSnio(String anio_lanzamiento) {
+		this.anio_lanzamiento = anio_lanzamiento;
+	}
+	public int getId_genero() {
+		return id_genero;
+	}
+	public void setId_genero(int id_genero) {
+		this.id_genero = id_genero;
+	}
+
+	@Override
+	public String toString() {
+		return "Videojuego [id_videojuego=" + id_videojuego + ", titulo=" + titulo + ", descripcion=" + descripcion
+				+ ", plataforma=" + anio_lanzamiento + ", id_genero=" + id_genero + ", estado=" + "]";
+	}
+	public Videojuego(int id_videojuego, String titulo, String descripcion, String anio_lanzamiento, int id_genero) {
+		super();
+		this.id_videojuego = id_videojuego;
+		this.titulo = titulo;
+		this.descripcion = descripcion;
+		this.anio_lanzamiento = anio_lanzamiento;
+		this.id_genero = id_genero;
+	}
+
+	
+	
+
+}

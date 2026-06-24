@@ -1,0 +1,62 @@
+package com.cibertec.model;
+
+import java.io.Serializable;
+
+public class Favoritos implements Serializable {
+	private int id_fav;
+	private int id_usu;
+	private String tipoconte;
+	private int id_conte;
+
+	public Favoritos() {
+
+	}
+
+	public int getId_fav() {
+		return id_fav;
+	}
+
+	public void setId_fav(int id_fav) {
+		this.id_fav = id_fav;
+	}
+
+	public int getId_usu() {
+		return id_usu;
+	}
+
+	public void setId_usu(int id_usu) {
+		this.id_usu = id_usu;
+	}
+
+	public String getTipoconte() {
+		return tipoconte;
+	}
+
+	public void setTipoconte(String tipoconte) {
+		this.tipoconte = tipoconte;
+	}
+
+	public int getId_conte() {
+		return id_conte;
+	}
+
+	public void setId_conte(int id_conte) {
+		this.id_conte = id_conte;
+	}
+
+	@Override
+	public String toString() {
+		return "Favoritos [id_fav=" + id_fav + ", id_usu=" + id_usu + ", tipoconte=" + tipoconte + ", id_conte="
+				+ id_conte + "]";
+	}
+
+	public Favoritos(int id_fav, int id_usu, String tipoconte, int id_conte) {
+		super();
+		this.id_fav = id_fav;
+		this.id_usu = id_usu;
+		this.tipoconte = tipoconte;
+		this.id_conte = id_conte;
+	}
+
+	
+}

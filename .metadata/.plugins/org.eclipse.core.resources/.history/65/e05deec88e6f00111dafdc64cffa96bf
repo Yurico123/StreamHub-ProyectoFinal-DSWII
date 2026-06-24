@@ -1,0 +1,74 @@
+package com.streamhub.service;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.streamhub.model.Videojuego;
+import com.streamhub.repository.VideojuegoRepository;
+
+@Service
+public class VideojuegoService {
+	
+	@Autowired
+	private VideojuegoRepository videojuegoRepository;
+	
+	 public List<Videojuego> listar() {
+	        return videojuegoRepository.findAll();
+	    }
+
+	 public Videojuego buscar(int id_videojuego) {
+	        return videojuegoRepository.findById(id_videojuego).orElse(null);
+	    }
+
+	 public Videojuego insertar(Videojuego videojuego) {
+	        return videojuegoRepository.save(videojuego);
+	    }
+
+	    public boolean actualizar(Videojuego videojuego) {
+	        boolean resp = false;
+
+	        String query = "UPDATE videojuegos SET titulo = ?, descripcion = ?, anio_lanzamiento = ?, id_genero = ? WHERE id_videojuego = ?";
+
+	        try (Connection con = Conexion.getConexion();
+	             PreparedStatement ps = con.prepareStatement(query)) {
+
+	            ps.setString(1, videojuego.getTitulo());
+	            ps.setString(2, videojuego.getDescripcion());
+	            ps.setString(3, videojuego.getAnio_lanzamiento());
+	            ps.setInt(4, videojuego.getId_genero());
+	            ps.setInt(5, videojuego.getId_videojuego());
+
+	            resp = ps.executeUpdate() > 0;
+
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+
+	        return resp;
+	    }
+
+	    public boolean eliminar(int id_videojuego) {
+	        boolean resp = false;
+
+	        String query = "DELETE FROM videojuegos WHERE id_videojuego = ?";
+
+	        try (Connection con = Conexion.getConexion();
+	             PreparedStatement ps = con.prepareStatement(query)) {
+
+	            ps.setInt(1, id_videojuego);
+
+	            resp = ps.executeUpdate() > 0;
+
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+
+	        return resp;
+	    }
+}

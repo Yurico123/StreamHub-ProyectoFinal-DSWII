@@ -1,0 +1,39 @@
+package com.streamhub.model;
+
+import java.io.Serializable;
+
+public class Genero implements Serializable{
+	private int id_genero;
+	private String nombre;
+	private Boolean estado;
+	public int getId_genero() {
+		return id_genero;
+	}
+	public void setId_genero(int id_genero) {
+		this.id_genero = id_genero;
+	}
+	public String getNombre() {
+		return nombre;
+	}
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+	public Boolean getEstado() {
+		return estado;
+	}
+	public void setEstado(Boolean estado) {
+		this.estado = estado;
+	}
+	@Override
+	public String toString() {
+		return "Genero [id_genero=" + id_genero + ", nombre=" + nombre + ", estado=" + estado + "]";
+	}
+	public Genero(int id_genero, String nombre, Boolean estado) {
+		super();
+		this.id_genero = id_genero;
+		this.nombre = nombre;
+		this.estado = estado;
+	} 
+
+	
+}

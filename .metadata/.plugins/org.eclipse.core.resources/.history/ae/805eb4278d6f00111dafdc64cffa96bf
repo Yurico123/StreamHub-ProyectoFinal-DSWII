@@ -1,0 +1,51 @@
+package com.streamhub.service;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.streamhub.model.Usuario;
+import com.streamhub.repository.UsuarioRepository;
+
+@Service
+public class UsuarioService {
+	
+	@Autowired
+	private UsuarioRepository usuarioRepository;
+	
+	public List<Usuario> listar() {
+		return usuarioRepository.findAll();
+	}
+
+	public Usuario buscar(int id_usuario) {
+		return usuarioRepository.findById(id_usuario).orElse(null);
+	}
+
+	public Usuario insertar(Usuario usuario) {
+		return usuarioRepository.save(usuario);
+	}
+
+	public Usuario actualizar(Usuario usuario) {
+		return usuarioRepository.save(usuario);
+	}
+
+	public boolean eliminar(int id_usuario) {
+		boolean resp = false;
+		String query = "DELETE FROM usuarios WHERE id_usuario=?";
+		try (Connection con = Conexion.getConexion(); 
+				PreparedStatement ps = con.prepareStatement(query)) {
+			ps.setInt(1, id_usuario);
+			resp = ps.executeUpdate() > 0;
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return resp;
+	}
+}

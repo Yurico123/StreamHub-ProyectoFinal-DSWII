@@ -1,0 +1,70 @@
+package com.streamhub.model;
+
+import java.io.Serializable;
+
+public class Pelicula implements Serializable{
+	private int id_pelicula;
+	private String titulo;
+	private String descripcion;
+	private int anio_estreno;
+	private int id_genero;
+	
+	public Pelicula() {
+		
+	}
+
+	public int getId_pelicula() {
+		return id_pelicula;
+	}
+
+	public void setId_pelicula(int id_pelicula) {
+		this.id_pelicula = id_pelicula;
+	}
+
+	public String getTitulo() {
+		return titulo;
+	}
+
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
+	}
+
+	public String getDescripcion() {
+		return descripcion;
+	}
+
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+
+	public int getAnio_estreno() {
+		return anio_estreno;
+	}
+
+	public void setAnio_estreno(int anio_estreno) {
+		this.anio_estreno = anio_estreno;
+	}
+
+	public int getId_genero() {
+		return id_genero;
+	}
+
+	public void setId_genero(int id_genero) {
+		this.id_genero = id_genero;
+	}
+
+	@Override
+	public String toString() {
+		return "Pelicula [id_pelicula=" + id_pelicula + ", titulo=" + titulo + ", descripcion=" + descripcion
+				+ ", anio_estreno=" + anio_estreno + ", id_genero=" + id_genero + "]";
+	}
+
+	public Pelicula(int id_pelicula, String titulo, String descripcion, int anio_estreno, int id_genero) {
+		super();
+		this.id_pelicula = id_pelicula;
+		this.titulo = titulo;
+		this.descripcion = descripcion;
+		this.anio_estreno = anio_estreno;
+		this.id_genero = id_genero;
+	}
+}

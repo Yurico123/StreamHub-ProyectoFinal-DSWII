@@ -1,0 +1,103 @@
+package com.streamhub.controller;
+
+import java.util.List;
+
+import com.cibertec.dao.UsuarioDao;
+import com.cibertec.model.RespondeApi;
+import com.cibertec.model.Usuario;
+
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
+@Path("/usuarios")
+@Consumes(MediaType.APPLICATION_JSON)
+@Produces(MediaType.APPLICATION_JSON)
+public class UsuarioController {
+	UsuarioDao dao = new UsuarioDao();
+
+	@GET
+	public List<Usuario> listar() {
+		return dao.listar();
+	}
+
+	@GET
+	@Path("/{id}")
+	public Usuario buscar(@PathParam("id") int id_usuario) {
+		return dao.buscar(id_usuario);
+	}
+
+	@POST
+	public Response insertar(Usuario usuario) {
+
+		try {
+
+			boolean resp = dao.insertar(usuario);
+
+			if (resp) {
+
+				return Response.status(Response.Status.CREATED)
+						.entity(new RespondeApi(201, "Usuario registrado correctamente")).build();
+			}
+
+			return Response.status(Response.Status.BAD_REQUEST)
+					.entity(new RespondeApi(400, "No se pudo registrar el usuario")).build();
+
+		} catch (Exception e) {
+
+			return Response.status(Response.Status.BAD_REQUEST).entity(new RespondeApi(400, e.getMessage())).build();
+		}
+	}
+
+	@PUT
+	public Response actualizar(Usuario usuario) {
+
+		try {
+
+			boolean resp = dao.actualizar(usuario);
+
+			if (resp) {
+
+				return Response.status(Response.Status.ACCEPTED)
+						.entity(new RespondeApi(202, "Usuario actualizado correctamente")).build();
+			}
+
+			return Response.status(Response.Status.BAD_REQUEST)
+					.entity(new RespondeApi(400, "No se pudo actualizar el usuario")).build();
+
+		} catch (Exception e) {
+
+			return Response.status(Response.Status.BAD_REQUEST).entity(new RespondeApi(400, e.getMessage())).build();
+		}
+	}
+
+	@DELETE
+	@Path("/{id}")
+	public Response eliminar(@PathParam("id") int id_usuario) {
+
+		try {
+
+			boolean resp = dao.eliminar(id_usuario);
+
+			if (resp) {
+
+				return Response.status(Response.Status.ACCEPTED)
+						.entity(new RespondeApi(202, "Usuario eliminado correctamente")).build();
+			}
+
+			return Response.status(Response.Status.BAD_REQUEST)
+					.entity(new RespondeApi(400, "No se pudo eliminar el usuario")).build();
+
+		} catch (Exception e) {
+
+			return Response.status(Response.Status.FORBIDDEN).entity(new RespondeApi(400, e.getMessage())).build();
+		}
+	}
+}

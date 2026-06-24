@@ -1,0 +1,78 @@
+package com.streamhub.service;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.cibertec.conexion.Conexion;
+import com.cibertec.model.Favoritos;
+
+public class FavoritoService {
+	public List<Favoritos> listar() {
+		
+	    List<Favoritos> tmp = new ArrayList<>();
+	    String query = "SELECT * FROM favoritos";
+	    try(Connection con = Conexion.getConexion();
+	        PreparedStatement ps = con.prepareStatement(query);
+	        ResultSet rs = ps.executeQuery()) {
+
+	        while(rs.next()) {
+
+	        	Favoritos fav = new Favoritos(
+	                rs.getInt("id_favorito"),
+	                rs.getInt("id_usuario"),
+	                rs.getString("tipo_contenido"),
+	                rs.getInt("id_contenido")
+	            );
+
+	            tmp.add(fav);
+	        }
+
+	    } catch(Exception e) {
+	        e.printStackTrace();
+	    }
+
+	    return tmp;
+	}
+	
+	public boolean insertar(Favoritos favorito) {
+
+	    boolean resp = false;
+
+	    String query = "INSERT INTO favoritos\r\n"
+	    		+ "	        (id_usuario, tipo_contenido, id_contenido)\r\n"
+	    		+ "	        VALUES(?,?,?)";
+
+	    try(Connection con = Conexion.getConexion();
+	        PreparedStatement ps = con.prepareStatement(query)) {
+
+	        ps.setInt(1, favorito.getId_usu());
+	        ps.setString(2, favorito.getTipoconte());
+	        ps.setInt(3, favorito.getId_conte());
+
+	        resp = ps.executeUpdate() > 0;
+
+	    } catch(Exception e) {
+	        e.printStackTrace();
+	    }
+
+	    return resp;
+	}
+	
+	public boolean eliminar(int id_favorito) {
+	    boolean resp = false;
+	    String query =
+	        "DELETE FROM favoritos WHERE id_favorito = ?";
+	    try(Connection con = Conexion.getConexion();
+	        PreparedStatement ps = con.prepareStatement(query)) {
+	        ps.setInt(1, id_favorito);
+	        resp = ps.executeUpdate() > 0;
+	    } catch(Exception e) {
+	        e.printStackTrace();
+	    }
+	    return resp;
+	}
+	
+}

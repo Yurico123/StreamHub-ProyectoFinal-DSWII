@@ -1,0 +1,117 @@
+package com.streamhub.service;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.cibertec.conexion.Conexion;
+import com.cibertec.model.Usuario;
+
+public class UsuarioService {
+	
+	public List<Usuario> listar() {
+		List<Usuario> tmp = new ArrayList<>();
+		String query = "SELECT * FROM usuarios";
+		try (Connection con = Conexion.getConexion();
+				PreparedStatement ps = con.prepareStatement(query);
+				ResultSet rs = ps.executeQuery()) {
+			while (rs.next()) {
+				Usuario usuario = new Usuario(
+						rs.getInt("id_usuario"),
+						rs.getString("nombres"),
+						rs.getString("apellidos"),
+						rs.getString("correo"), 
+						rs.getString("password"),
+						rs.getString("rol"));
+				tmp.add(usuario);
+			}
+			
+			System.out.println("Usuario encontrado: " + tmp.size());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return tmp;
+	}
+
+	public Usuario buscar(int id_usuario) {
+		Usuario usu = new Usuario();
+		String query = "SELECT * FROM usuarios WHERE id_usuario = ?";
+		try (Connection con = Conexion.getConexion(); 
+				PreparedStatement ps = con.prepareStatement(query)) {
+			ps.setInt(1, id_usuario);
+			ResultSet rs = ps.executeQuery();
+			while (rs.next()) {
+
+				usu = new Usuario(rs.getInt("id_usuario"), rs.getString("nombres"), rs.getString("apellidos"),
+						rs.getString("correo"), rs.getString("password"), rs.getString("rol"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return usu;
+	}
+
+	public boolean insertar(Usuario usuario) {
+		boolean resp = false;
+		String query = "INSERT INTO usuarios\r\n" + "(nombres, apellidos, correo, password, rol)\r\n"
+				+ "VALUES(?,?,?,?,?)";
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(query)) {
+
+			ps.setString(1, usuario.getNombres());
+			ps.setString(2, usuario.getApellidos());
+			ps.setString(3, usuario.getCorreo());
+			ps.setString(4, usuario.getPassword());
+			ps.setString(5, usuario.getRol());
+
+			resp = ps.executeUpdate() > 0;
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return resp;
+	}
+
+	public boolean actualizar(Usuario usuario) {
+		boolean resp = false;
+		String query = "UPDATE usuarios\r\n" + "				SET nombres=?,\r\n"
+				+ "				    apellidos=?,\r\n" + "				    correo=?,\r\n"
+				+ "				    password=?,\r\n" + "				    rol=?\r\n"
+				+ "				WHERE id_usuario=?";
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(query)) {
+
+			ps.setString(1, usuario.getNombres());
+			ps.setString(2, usuario.getApellidos());
+			ps.setString(3, usuario.getCorreo());
+			ps.setString(4, usuario.getPassword());
+			ps.setString(5, usuario.getRol());
+			ps.setInt(6, usuario.getId_usuario());
+
+			resp = ps.executeUpdate() > 0;
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return resp;
+	}
+
+	public boolean eliminar(int id_usuario) {
+		boolean resp = false;
+		String query = "DELETE FROM usuarios WHERE id_usuario=?";
+		try (Connection con = Conexion.getConexion(); 
+				PreparedStatement ps = con.prepareStatement(query)) {
+			ps.setInt(1, id_usuario);
+			resp = ps.executeUpdate() > 0;
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return resp;
+	}
+}

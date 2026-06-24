@@ -1,0 +1,43 @@
+package com.streamhub.service;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.streamhub.model.Favoritos;
+import com.streamhub.repository.FavoritosRepository;
+
+@Service
+public class FavoritoService {
+	
+	@Autowired
+	private FavoritosRepository favoritoRepository;
+	
+	public List<Favoritos> listar() {
+	    return favoritoRepository.findAll();
+	}
+	
+	public Favoritos insertar(Favoritos favorito) {
+	    return favoritoRepository.save(favorito);
+	}
+	
+	public boolean eliminar(int id_favorito) {
+	    boolean resp = false;
+	    String query =
+	        "DELETE FROM favoritos WHERE id_favorito = ?";
+	    try(Connection con = Conexion.getConexion();
+	        PreparedStatement ps = con.prepareStatement(query)) {
+	        ps.setInt(1, id_favorito);
+	        resp = ps.executeUpdate() > 0;
+	    } catch(Exception e) {
+	        e.printStackTrace();
+	    }
+	    return resp;
+	}
+	
+}

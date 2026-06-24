@@ -1,0 +1,97 @@
+package com.streamhub.controller;
+
+import java.util.List;
+
+import com.cibertec.dao.VideojuegoDao;
+import com.cibertec.model.RespondeApi;
+import com.cibertec.model.Videojuego;
+
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
+@Path("/videojuego")
+@Consumes(MediaType.APPLICATION_JSON)
+@Produces(MediaType.APPLICATION_JSON)
+public class VideojuegoController {
+	VideojuegoDao dao = new VideojuegoDao();
+
+    @GET
+    public List<Videojuego> listar() {
+        return dao.listar();
+    }
+
+    @POST
+    public Response insertar(Videojuego videojuego) {
+        try {
+            boolean resp = dao.insertar(videojuego);
+
+            if (resp) {
+                return Response.status(Response.Status.CREATED)
+                        .entity(new RespondeApi(201, "Videojuego registrado correctamente!"))
+                        .build();
+            }
+
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(new RespondeApi(400, "No se pudo registrar el videojuego!"))
+                    .build();
+
+        } catch (Exception e) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(new RespondeApi(400, e.getMessage()))
+                    .build();
+        }
+    }
+
+    @PUT
+    public Response actualizar(Videojuego videojuego) {
+        try {
+            boolean resp = dao.actualizar(videojuego);
+
+            if (resp) {
+                return Response.status(Response.Status.ACCEPTED)
+                        .entity(new RespondeApi(202, "Videojuego actualizado correctamente!"))
+                        .build();
+            }
+
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(new RespondeApi(400, "No se pudo actualizar el videojuego!"))
+                    .build();
+
+        } catch (Exception e) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(new RespondeApi(400, e.getMessage()))
+                    .build();
+        }
+    }
+
+    @DELETE
+    @Path("/{id}")
+    public Response eliminar(@PathParam("id") int id_videojuego) {
+        try {
+            boolean resp = dao.eliminar(id_videojuego);
+
+            if (resp) {
+                return Response.status(Response.Status.ACCEPTED)
+                        .entity(new RespondeApi(202, "Videojuego eliminado correctamente!"))
+                        .build();
+            }
+
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(new RespondeApi(400, "No se pudo eliminar el videojuego!"))
+                    .build();
+
+        } catch (Exception e) {
+            return Response.status(Response.Status.FORBIDDEN)
+                    .entity(new RespondeApi(400, e.getMessage()))
+                    .build();
+        }
+    }
+}

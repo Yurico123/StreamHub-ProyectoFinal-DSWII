@@ -1,0 +1,97 @@
+package com.streamhub.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.streamhub.model.Usuario;
+import com.streamhub.service.UsuarioService;
+
+@RestController
+@RequestMapping("/api/usuarios")
+public class UsuarioController {
+	
+	@Autowired
+	private UsuarioService usuarioService;
+
+	@GetMapping
+	public List<Usuario> listar() {
+		return usuarioService.listar();
+	}
+
+	@GET
+	@Path("/{id}")
+	public Usuario buscar(@PathParam("id") int id_usuario) {
+		return dao.buscar(id_usuario);
+	}
+
+	@POST
+	public Response insertar(Usuario usuario) {
+
+		try {
+
+			boolean resp = dao.insertar(usuario);
+
+			if (resp) {
+
+				return Response.status(Response.Status.CREATED)
+						.entity(new RespondeApi(201, "Usuario registrado correctamente")).build();
+			}
+
+			return Response.status(Response.Status.BAD_REQUEST)
+					.entity(new RespondeApi(400, "No se pudo registrar el usuario")).build();
+
+		} catch (Exception e) {
+
+			return Response.status(Response.Status.BAD_REQUEST).entity(new RespondeApi(400, e.getMessage())).build();
+		}
+	}
+
+	@PUT
+	public Response actualizar(Usuario usuario) {
+
+		try {
+
+			boolean resp = dao.actualizar(usuario);
+
+			if (resp) {
+
+				return Response.status(Response.Status.ACCEPTED)
+						.entity(new RespondeApi(202, "Usuario actualizado correctamente")).build();
+			}
+
+			return Response.status(Response.Status.BAD_REQUEST)
+					.entity(new RespondeApi(400, "No se pudo actualizar el usuario")).build();
+
+		} catch (Exception e) {
+
+			return Response.status(Response.Status.BAD_REQUEST).entity(new RespondeApi(400, e.getMessage())).build();
+		}
+	}
+
+	@DELETE
+	@Path("/{id}")
+	public Response eliminar(@PathParam("id") int id_usuario) {
+
+		try {
+
+			boolean resp = dao.eliminar(id_usuario);
+
+			if (resp) {
+
+				return Response.status(Response.Status.ACCEPTED)
+						.entity(new RespondeApi(202, "Usuario eliminado correctamente")).build();
+			}
+
+			return Response.status(Response.Status.BAD_REQUEST)
+					.entity(new RespondeApi(400, "No se pudo eliminar el usuario")).build();
+
+		} catch (Exception e) {
+
+			return Response.status(Response.Status.FORBIDDEN).entity(new RespondeApi(400, e.getMessage())).build();
+		}
+	}
+}

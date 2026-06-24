@@ -1,0 +1,59 @@
+package com.cibertec.controller;
+
+import java.util.List;
+
+import com.cibertec.dao.FavoritoDao;
+import com.cibertec.model.Favoritos;
+import com.cibertec.model.RespondeApi;
+
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
+@Path("/favoritos")
+@Produces(MediaType.APPLICATION_JSON)
+@Consumes(MediaType.APPLICATION_JSON)
+public class FavoritoController {
+	FavoritoDao dao = new FavoritoDao();
+
+	@GET
+	public List<Favoritos> listar() {
+		return dao.listar();
+	}
+
+	  @POST
+	    public Response insertar(Favoritos favorito) {
+	        boolean resp = dao.insertar(favorito);
+
+	        if(resp) {
+	            return Response.status(201)
+	                    .entity(new RespondeApi(
+	                        201,
+	                        "Favorito agregado"))
+	                    .build();
+	        }
+
+	        return Response.status(400)
+	                .entity(new RespondeApi(
+	                    400,
+	                    "No se pudo agregar favorito"))
+	                .build();
+	    }
+
+	@DELETE
+	@Path("/{id}")
+	public Response eliminar(@PathParam("id") int id_favorito) {
+		boolean resp = dao.eliminar(id_favorito);
+		if (resp) {
+			return Response.status(202).entity(new RespondeApi(202, "Favorito eliminado")).build();
+		}
+
+		return Response.status(400).entity(new RespondeApi(400, "No se pudo eliminar favorito")).build();
+	}
+}
